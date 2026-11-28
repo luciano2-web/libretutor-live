@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101427">
+  <title>LibreTutor Live</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">L</span><span>LibreTutor <b>Live</b></span></div>
+    <button id="settingsButton" class="icon-button" aria-label="Configurar API">⚙</button>
+  </header>
+
+  <main>
+    <section id="setupScreen" class="setup-screen">
+      <div class="hero">
+        <span class="eyebrow">TUTOR PERSONAL · OPEN SOURCE</span>
+        <h1>Aprendé hablando,<br><em>no memorizando.</em></h1>
+        <p>Pegá tus apuntes y conversá con un tutor que explica, pregunta y dibuja las ideas clave.</p>
+      </div>
+
+      <div class="material-card">
+        <div class="card-title"><span>01</span><div><b>Tu material</b><small>El tutor responderá basándose en este contenido.</small></div></div>
+        <input id="subject" type="text" placeholder="Tema, por ejemplo: Ciclo de Krebs" maxlength="100">
+        <textarea id="material" placeholder="Pegá aquí apuntes, un resumen, una guía o el texto de una clase…"></textarea>
+        <div class="material-footer"><span id="materialCount">0 caracteres</span><button id="exampleButton" class="text-button">Usar ejemplo</button></div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode active" data-mode="socratic"><span>?</span><b>Socrático</b><small>Te guía con preguntas</small></button>
+        <button class="mode" data-mode="explain"><span>✦</span><b>Explicador</b><small>Claro y paso a paso</small></button>
+        <button class="mode" data-mode="exam"><span>✓</span><b>Preparar examen</b><small>Practica y corrige</small></button>
+      </div>
+
+      <button id="startButton" class="primary-button"><span>Iniciar tutor en vivo</span><span>→</span></button>
+      <p class="privacy-note">La clave queda guardada solamente en este dispositivo. El contenido se envía a la API que elijas.</p>
+    </section>
+
+    <section id="liveScreen" class="live-screen hidden">
+      <div class="session-head">
+        <button id="backButton" class="icon-button" aria-label="Volver">←</button>
+        <div><span class="live-dot"></span><b>Sesión en vivo</b><small id="sessionSubject">Tutor</small></div>
+        <span id="timer" class="timer">00:00</span>
+      </div>
+
+      <div class="workspace">
+        <section class="board-panel">
+          <div class="panel-label"><span>PIZARRA</span><button id="clearBoard" class="text-button">Limpiar</button></div>
+          <div id="board" class="board">
+            <div class="board-welcome"><span>✎</span><b>Las ideas aparecerán acá</b><p>Mientras conversás, el tutor organiza conceptos y pasos clave.</p></div>
+          </div>
+        </section>
+
+        <section class="conversation-panel">
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div id="thinking" class="thinking hidden"><i></i><i></i><i></i><span>El tutor está pensando</span></div>
+          <div class="composer">
+            <button id="muteButton" class="round-button secondary" aria-label="Detener voz">◼</button>
+            <button id="micButton" class="mic-button" aria-label="Hablar"><span class="mic-icon">●</span><span id="micLabel">Tocar para hablar</span></button>
+            <button id="keyboardButton" class="round-button secondary" aria-label="Escribir">⌨</button>
+          </div>
+          <form id="textForm" class="text-form hidden">
+            <input id="messageInput" type="text" placeholder="Escribí una pregunta…" autocomplete="off">
+            <button type="submit">Enviar</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings-card">
+      <div class="dialog-head"><div><span class="eyebrow">CONEXIÓN</span><h2>Configurar API</h2></div><button value="cancel" class="icon-button">×</button></div>
+      <label>URL base compatible con OpenAI<input id="apiBase" type="url" placeholder="https://openrouter.ai/api/v1"></label>
+      <label>Modelo<input id="apiModel" type="text" placeholder="openrouter/free"></label>
+      <label>Clave API<input id="apiKey" type="password" placeholder="sk-…" autocomplete="off"></label>
+      <p class="help">Podés usar OpenRouter, Groq, Together, LM Studio u Ollama. Para un servidor local en el emulador: <code>http://10.0.2.2:11434/v1</code>.</p>
+      <div class="dialog-actions"><button value="cancel" class="ghost-button">Cancelar</button><button id="saveSettings" value="default" class="primary-button">Guardar</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
