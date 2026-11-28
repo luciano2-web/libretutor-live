@@ -6,9 +6,10 @@ pizarra mientras estudiás.
 
 ## Descargar
 
-El APK instalable está en **Releases**. No hace falta compilarlo. Android puede
-pedir autorización para instalar aplicaciones desde el navegador o gestor de
-archivos que uses.
+**[Descargar LibreTutor Live v1.0.0 para Android](downloads/LibreTutor-Live-v1.0.0.apk)**
+
+No hace falta compilarlo. Android puede pedir autorización para instalar
+aplicaciones desde el navegador o gestor de archivos que uses.
 
 ## Funciones
 
